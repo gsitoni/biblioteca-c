@@ -14,7 +14,7 @@ struct Livro {
     char editora[30];
 };
 
-// Assinaturas (prototipos) das funções
+// Assinaturas (protótipos) das funções
 void cadastrarLivros(struct Livro acervo[], int tamanho);
 void imprimirLivros(struct Livro acervo[], int tamanho);
 void pesquisarLivro(struct Livro acervo[], int tamanho, int codigoBusca);
@@ -35,7 +35,7 @@ int main() {
         printf("5 - Sair do programa\n");
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
-        fflush(stdin); // (Usado conforme geralmente pedido em atividades acadêmicas)
+        getchar(); // limpa o ENTER deixado pelo scanf
 
         switch (opcao) {
             case 1:
@@ -57,7 +57,7 @@ int main() {
                 } else {
                     printf("\nDigite o codigo do livro que deseja pesquisar: ");
                     scanf("%d", &codigoBusca);
-                    fflush(stdin);
+                    getchar(); // limpa ENTER
                     pesquisarLivro(acervo, TAMANHO_ACERVO, codigoBusca);
                 }
                 break;
@@ -98,7 +98,7 @@ void cadastrarLivros(struct Livro acervo[], int tamanho) {
 
         printf("Codigo: ");
         scanf("%d", &acervo[i].codigo);
-        fflush(stdin);
+        getchar();  // limpa ENTER
 
         printf("Titulo: ");
         fgets(acervo[i].titulo, 50, stdin);
@@ -114,7 +114,7 @@ void cadastrarLivros(struct Livro acervo[], int tamanho) {
 
         printf("Ano de publicacao: ");
         scanf("%d", &acervo[i].ano);
-        fflush(stdin);
+        getchar();  // limpa ENTER
 
         printf("Editora: ");
         fgets(acervo[i].editora, 30, stdin);
